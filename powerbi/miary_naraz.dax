@@ -1,0 +1,146 @@
+// Wszystkie miary naraz – widok zapytań DAX (DAX query view) w Power BI Desktop.
+// 1. Najpierw utwórz pustą tabelę _Miary: Home -> Enter data -> nazwa _Miary -> Load.
+// 2. Po lewej kliknij ikonę widoku zapytań DAX (DAX query view), wklej cały ten plik.
+// 3. Run: na dole pojawi się wiersz z wartościami kontrolnymi (porównaj z INSTRUKCJA.md, krok 6).
+// 4. Kliknij 'Update model with changes' (albo 'Update model: Add new measure' nad każdą miarą).
+// Plik jest generowany z miary.dax – zawiera dokładnie te same formuły.
+
+DEFINE
+    MEASURE '_Miary'[Sprzedaż (BRL)] =
+        CALCULATE ( SUM ( zamowienia[wartosc_zamowienia] ), zamowienia[czy_sprzedaz] = 1 )
+
+    MEASURE '_Miary'[Liczba zamówień] =
+        CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_sprzedaz] = 1 )
+
+    MEASURE '_Miary'[Średnia wartość zamówienia (BRL)] =
+        DIVIDE ( [Sprzedaż (BRL)], [Liczba zamówień] )
+
+    MEASURE '_Miary'[Liczba klientów] =
+        CALCULATE ( DISTINCTCOUNT ( zamowienia[klient_id] ), zamowienia[czy_sprzedaz] = 1 )
+
+    MEASURE '_Miary'[Sprzedaż produktów (BRL)] =
+        CALCULATE ( SUM ( pozycje[cena] ), pozycje[czy_sprzedaz] = 1 )
+
+    MEASURE '_Miary'[Zamówienia dostarczone] =
+        CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_dostarczone] = 1 )
+
+    MEASURE '_Miary'[Zamówienia spóźnione] =
+        CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_spoznione] = 1 )
+
+    MEASURE '_Miary'[% spóźnionych] =
+        DIVIDE ( [Zamówienia spóźnione], [Zamówienia dostarczone] )
+
+    MEASURE '_Miary'[Średni czas dostawy (dni)] =
+        AVERAGE ( zamowienia[dni_dostawy] )
+
+    MEASURE '_Miary'[Średni obiecany czas (dni)] =
+        AVERAGE ( zamowienia[dni_obiecane] )
+
+    MEASURE '_Miary'[Średnie spóźnienie (dni)] =
+        CALCULATE ( AVERAGE ( zamowienia[dni_po_terminie] ), zamowienia[czy_spoznione] = 1 )
+
+    MEASURE '_Miary'[Udział spóźnień z nadaniem po terminie] =
+        DIVIDE (
+            CALCULATE ( [Zamówienia spóźnione], zamowienia[czy_nadanie_po_terminie] = 1 ),
+            [Zamówienia spóźnione]
+        )
+
+    MEASURE '_Miary'[Średnia ocena] =
+        CALCULATE ( AVERAGE ( zamowienia[ocena] ), zamowienia[czy_dostarczone] = 1 )
+
+    MEASURE '_Miary'[Średnia ocena – na czas] =
+        CALCULATE ( [Średnia ocena], zamowienia[czy_spoznione] = 0 )
+
+    MEASURE '_Miary'[Średnia ocena – po terminie] =
+        CALCULATE ( [Średnia ocena], zamowienia[czy_spoznione] = 1 )
+
+    MEASURE '_Miary'[Różnica ocen (na czas – po terminie)] =
+        [Średnia ocena – na czas] - [Średnia ocena – po terminie]
+
+    MEASURE '_Miary'[Oceny (liczba)] =
+        CALCULATE ( COUNT ( zamowienia[ocena] ), zamowienia[czy_dostarczone] = 1 )
+
+    MEASURE '_Miary'[Złe opinie (1–2)] =
+        CALCULATE (
+            COUNTROWS ( zamowienia ),
+            zamowienia[czy_zla_opinia] = 1,
+            zamowienia[czy_dostarczone] = 1
+        )
+
+    MEASURE '_Miary'[% złych opinii] =
+        DIVIDE ( [Złe opinie (1–2)], [Oceny (liczba)] )
+
+    MEASURE '_Miary'[Udział spóźnień w złych opiniach] =
+        DIVIDE (
+            CALCULATE ( [Złe opinie (1–2)], zamowienia[czy_spoznione] = 1 ),
+            [Złe opinie (1–2)]
+        )
+
+    MEASURE '_Miary'[% ocen przed doręczeniem (spóźnione)] =
+        CALCULATE (
+            AVERAGE ( zamowienia[czy_ocena_przed_doreczeniem] ),
+            zamowienia[czy_spoznione] = 1
+        )
+
+    MEASURE '_Miary'[Zamówienia dostarczone (pozycje)] =
+        CALCULATE ( DISTINCTCOUNT ( pozycje[order_id] ), pozycje[czy_dostarczone] = 1 )
+
+    MEASURE '_Miary'[% spóźnionych (pozycje)] =
+        DIVIDE (
+            CALCULATE ( DISTINCTCOUNT ( pozycje[order_id] ), pozycje[czy_spoznione] = 1 ),
+            [Zamówienia dostarczone (pozycje)]
+        )
+
+    MEASURE '_Miary'[% nadań po terminie (pozycje)] =
+        DIVIDE (
+            CALCULATE (
+                DISTINCTCOUNT ( pozycje[order_id] ),
+                pozycje[czy_nadanie_po_terminie] = 1,
+                pozycje[czy_dostarczone] = 1
+            ),
+            [Zamówienia dostarczone (pozycje)]
+        )
+
+    MEASURE '_Miary'[Ocenione zamówienia (pozycje)] =
+        CALCULATE (
+            DISTINCTCOUNT ( pozycje[order_id] ),
+            pozycje[czy_dostarczone] = 1,
+            NOT ISBLANK ( pozycje[ocena] )
+        )
+
+    MEASURE '_Miary'[% złych opinii (pozycje)] =
+        DIVIDE (
+            CALCULATE (
+                DISTINCTCOUNT ( pozycje[order_id] ),
+                pozycje[czy_zla_opinia] = 1,
+                pozycje[czy_dostarczone] = 1
+            ),
+            [Ocenione zamówienia (pozycje)]
+        )
+
+    MEASURE '_Miary'[% złych opinii – tylko na czas (pozycje)] =
+        CALCULATE ( [% złych opinii (pozycje)], pozycje[czy_spoznione] = 0 )
+
+    MEASURE '_Miary'[Średnia ocena (pozycje)] =
+        AVERAGEX (
+            CALCULATETABLE ( VALUES ( pozycje[order_id] ), pozycje[czy_dostarczone] = 1 ),
+            CALCULATE ( MAX ( pozycje[ocena] ) )
+        )
+
+EVALUATE
+ROW (
+    "Sprzedaż (BRL)", [Sprzedaż (BRL)],
+    "Liczba zamówień", [Liczba zamówień],
+    "Średnia wartość zamówienia (BRL)", [Średnia wartość zamówienia (BRL)],
+    "Zamówienia dostarczone", [Zamówienia dostarczone],
+    "% spóźnionych", [% spóźnionych],
+    "Średni czas dostawy (dni)", [Średni czas dostawy (dni)],
+    "Średni obiecany czas (dni)", [Średni obiecany czas (dni)],
+    "Średnie spóźnienie (dni)", [Średnie spóźnienie (dni)],
+    "Średnia ocena", [Średnia ocena],
+    "Średnia ocena – na czas", [Średnia ocena – na czas],
+    "Średnia ocena – po terminie", [Średnia ocena – po terminie],
+    "Udział spóźnień w złych opiniach", [Udział spóźnień w złych opiniach],
+    "Udział spóźnień z nadaniem po terminie", [Udział spóźnień z nadaniem po terminie],
+    "% ocen przed doręczeniem (spóźnione)", [% ocen przed doręczeniem (spóźnione)]
+)

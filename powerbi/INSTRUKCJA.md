@@ -80,9 +80,18 @@ Dodatkowo: `zamowienia[przedzial_terminowosci]` → *Sortuj według kolumny* →
 ## 4. Miary i motyw
 
 1. Utwórz pustą tabelę na miary: *Narzędzia główne → Wprowadź dane* → nazwa `_Miary` → *Załaduj*.
-2. Dodaj wszystkie miary z pliku [`miary.dax`](miary.dax) (*Nowa miara*, jedna po drugiej).
-   Ustaw formaty: miary z `%` → Procent, 1 miejsce po przecinku; oceny → 2 miejsca; dni → 1 miejsce.
-3. Motyw: *Widok → Motywy → Przeglądaj motywy* (*View → Themes → Browse for themes*) →
+2. Dodaj miary. **Najszybciej wszystkie naraz:** kliknij po lewej ikonę widoku zapytań DAX
+   (*DAX query view*), wklej cały plik [`miary_naraz.dax`](miary_naraz.dax) i kliknij **Run**.
+   Na dole pojawi się wiersz z wartościami kontrolnymi (porównaj z krokiem 6). Potem kliknij
+   **Update model with changes**: wszystkie 28 miar trafią do tabeli `_Miary`.
+   Wolniejsza droga: *Nowa miara* i wklejanie miar z [`miary.dax`](miary.dax) po jednej.
+3. Ustaw formaty (zaznacz miarę → *Measure tools*):
+   - **Procent, 1 miejsce po przecinku:** wszystkie miary zaczynające się od `%` oraz
+     `Udział spóźnień w złych opiniach` i `Udział spóźnień z nadaniem po terminie`,
+   - **Liczba dziesiętna, 2 miejsca:** wszystkie miary ze słowem „ocena” i `Różnica ocen`,
+   - **Liczba dziesiętna, 1 miejsce:** miary z „(dni)”,
+   - **Liczba całkowita z separatorem tysięcy:** liczby zamówień, klientów, ocen i sprzedaż (BRL).
+4. Motyw: *Widok → Motywy → Przeglądaj motywy* (*View → Themes → Browse for themes*) →
    [`motyw_olist.json`](motyw_olist.json). Niebieski = na czas, czerwony = spóźnienie.
 
 ## 5. Strony raportu
