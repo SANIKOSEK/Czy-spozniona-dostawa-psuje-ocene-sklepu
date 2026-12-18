@@ -186,8 +186,8 @@ Szczegóły tabel i definicji: [`docs/slownik_danych.md`](docs/slownik_danych.md
 ## Jak uruchomić
 
 ```bash
-git clone <adres-tego-repozytorium>
-cd olist-spoznione-dostawy
+git clone https://github.com/SANIKOSEK/Czy-spozniona-dostawa-psuje-ocene-sklepu.git
+cd Czy-spozniona-dostawa-psuje-ocene-sklepu
 pip install -r requirements.txt
 ```
 
@@ -253,4 +253,4 @@ CC BY-NC-SA 4.0). Dane są zanonimizowane. Projekt ma charakter edukacyjny (port
 ## Autor
 
 **[Imię Nazwisko]** · [LinkedIn](https://www.linkedin.com/in/twoj-profil) ·
-[e-mail](mailto:twoj@email.pl) · [portfolio](https://twoj-login.github.io)
+[e-mail](mailto:twoj@email.pl) · [GitHub](https://github.com/SANIKOSEK) · [portfolio](https://sanikosek.github.io)
