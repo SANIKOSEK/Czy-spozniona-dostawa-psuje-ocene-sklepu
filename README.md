@@ -252,5 +252,5 @@ CC BY-NC-SA 4.0). Dane są zanonimizowane. Projekt ma charakter edukacyjny (port
 
 ## Autor
 
-**[Imię Nazwisko]** · [LinkedIn](https://www.linkedin.com/in/twoj-profil) ·
-[e-mail](mailto:twoj@email.pl) · [GitHub](https://github.com/SANIKOSEK) · [portfolio](https://sanikosek.github.io)
+**Kacper Duży** · [LinkedIn](https://www.linkedin.com/in/kacper-du%C5%BCy-2414572a3/) · [kacperduzy2003@gmail.com](mailto:kacperduzy2003@gmail.com) ·
+[GitHub](https://github.com/SANIKOSEK)

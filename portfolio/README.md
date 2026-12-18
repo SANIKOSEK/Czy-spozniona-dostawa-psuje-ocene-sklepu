@@ -4,9 +4,9 @@ Prosta strona w jednym pliku (`index.html` + obrazek). Nie wymaga żadnych narz�
 
 ## Co uzupełnić
 
-W `index.html` wyszukaj komentarze `ZMIEŃ` i nawiasy kwadratowe `[ ]`:
-imię i nazwisko, 1–2 zdania o sobie, e-mail, LinkedIn, miasto
-(login GitHub i adres repozytorium są już wpisane). Jeśli chcesz podpiąć CV, wrzuć plik `cv.pdf` obok `index.html`.
+W `index.html` wyszukaj komentarze `ZMIEŃ` i nawiasy kwadratowe `[ ]`: kierunek studiów,
+miasto i od kiedy możesz zacząć pracę. Imię i nazwisko, e-mail, LinkedIn, GitHub i link
+do projektu są już wpisane. Jeśli chcesz podpiąć CV, wrzuć plik `cv.pdf` obok `index.html`.
 
 ## Jak opublikować za darmo (GitHub Pages)
 
