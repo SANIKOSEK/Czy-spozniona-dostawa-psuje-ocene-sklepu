@@ -10,9 +10,10 @@ Nazwy menu podaję po polsku, a w nawiasie po angielsku – zależnie od wersji 
 
 ## 0. Przygotuj dane
 
-W głównym folderze projektu uruchom:
+W głównym folderze projektu uruchom (za pierwszym razem pobierze ok. 120 MB danych):
 
 ```bash
+pip install -r requirements.txt
 python run_all.py
 ```
 

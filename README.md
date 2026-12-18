@@ -191,22 +191,20 @@ cd Czy-spozniona-dostawa-psuje-ocene-sklepu
 pip install -r requirements.txt
 ```
 
-**Dane** (ok. 120 MB, nie ma ich w repozytorium):
-1. Załóż darmowe konto na [Kaggle](https://www.kaggle.com/) i pobierz zbiór
-   [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-2. Rozpakuj 9 plików CSV do folderu `data/raw/`.
-
-Te same pliki udostępnia też sama firma Olist w repozytorium
-[olist/work-at-olist-data](https://github.com/olist/work-at-olist-data) (folder `datasets`).
-
-**Cały projekt jednym poleceniem** (ok. 30 s):
+**Cały projekt jednym poleceniem:**
 
 ```bash
 python run_all.py
 ```
 
-albo krok po kroku: `src/clean_and_load.py` → `src/run_queries.py` → `src/make_charts.py`
-→ `src/export_powerbi.py`.
+Za pierwszym razem skrypt pobierze dane (9 plików CSV, ok. 120 MB) do `data/raw/`
+z publicznego repozytorium firmy Olist
+([olist/work-at-olist-data](https://github.com/olist/work-at-olist-data)). To te same pliki
+co na [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), ale nie trzeba
+zakładać konta. Kolejne uruchomienia trwają ok. 30 s.
+
+Krok po kroku: `src/download_data.py` → `src/clean_and_load.py` → `src/run_queries.py`
+→ `src/make_charts.py` → `src/export_powerbi.py`.
 
 ---
 
@@ -215,6 +213,7 @@ albo krok po kroku: `src/clean_and_load.py` → `src/run_queries.py` → `src/ma
 ```
 ├── run_all.py                  # uruchamia wszystkie kroki po kolei
 ├── src/
+│   ├── download_data.py        # 0. pobranie danych → data/raw/
 │   ├── clean_and_load.py       # 1. CSV → czyszczenie → SQLite
 │   ├── run_queries.py          # 2. zapytania SQL → wyniki/
 │   ├── make_charts.py          # 3. wykresy → wykresy/
@@ -228,7 +227,7 @@ albo krok po kroku: `src/clean_and_load.py` → `src/run_queries.py` → `src/ma
 ├── powerbi/                    # instrukcja dashboardu, miary DAX, motyw, zrzuty
 ├── docs/                       # słownik danych, ściąga na rozmowę
 └── data/
-    ├── raw/                    # tu wrzucasz pliki z Kaggle
+    ├── raw/                    # surowe CSV (pobiera je download_data.py)
     └── reference/              # słowniki: stany Brazylii, kategorie po polsku
 ```
 

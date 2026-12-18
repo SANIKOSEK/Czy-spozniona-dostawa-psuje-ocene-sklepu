@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STEPS = [
+    "src/download_data.py",    # 0. pobranie danych Olist -> data/raw (pomija pliki, które już są)
     "src/clean_and_load.py",   # 1. CSV -> czyszczenie -> SQLite
     "src/run_queries.py",      # 2. zapytania SQL -> wyniki/*.csv, wyniki/WYNIKI.md
     "src/make_charts.py",      # 3. wykresy -> wykresy/*.png

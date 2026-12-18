@@ -1,5 +1,6 @@
-# Surowe dane z Kaggle (ok. 120 MB) – pobierasz je sam, instrukcja w README
+# Surowe dane Olist (ok. 120 MB) – pobiera je src/download_data.py
 data/raw/*.csv
+data/raw/*.part
 # Pliki generowane przez skrypty
 data/olist.db
 data/powerbi/

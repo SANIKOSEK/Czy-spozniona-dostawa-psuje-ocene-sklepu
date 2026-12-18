@@ -76,8 +76,8 @@ def load_raw() -> dict[str, pd.DataFrame]:
         path = RAW_DIR / file_name
         if not path.exists():
             raise FileNotFoundError(
-                f"Brak pliku {path}. Pobierz dane z Kaggle (instrukcja w README) "
-                f"i rozpakuj je do folderu data/raw."
+                f"Brak pliku {path}. Uruchom najpierw: python src/download_data.py "
+                f"(albo cały projekt: python run_all.py)."
             )
         frames[name] = pd.read_csv(path, dtype=ZIP_COLUMNS)
         print(f"Wczytano {file_name}: {len(frames[name]):,} wierszy")
