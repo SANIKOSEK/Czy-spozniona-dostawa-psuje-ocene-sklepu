@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kacper Duży – analityk danych</title>
-  <meta name="description" content="Portfolio analityka danych: Python, SQL, Power BI.">
+  <title>Kacper Duży</title>
+  <meta name="description" content="Kacper Duży, junior data analyst. Projekty: Python, SQL, Power BI.">
   <style>
     :root {
       --ink: #191919;
@@ -14,7 +14,6 @@
       --card: #ffffff;
       --accent: #1b64be;
       --accent-soft: #eaf2fd;
-      --late: #c73536;
     }
     * { box-sizing: border-box; }
     body {
@@ -52,16 +51,8 @@
     .card h3 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 6px; }
     .tags { color: var(--ink-2); font-size: 0.92rem; margin: 0 0 16px; }
     .card p { margin: 0 0 14px; }
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0;
-    }
-    .stat { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-    .stat .value { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
-    .stat .value .late { color: var(--late); }
-    .stat .label { color: var(--ink-2); font-size: 0.9rem; }
     figure { margin: 20px 0; }
     figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-    figcaption { color: var(--ink-2); font-size: 0.88rem; margin-top: 6px; }
     .card ul { padding-left: 20px; margin: 0 0 18px; }
     .card ul.links { padding-left: 0; margin: 0; }
     footer a { color: var(--accent); }
@@ -70,7 +61,6 @@
     @media (max-width: 600px) {
       main { padding-top: 32px; }
       h1 { font-size: 1.7rem; }
-      .stats { grid-template-columns: 1fr; }
       .card { padding: 20px; }
     }
   </style>
@@ -80,11 +70,9 @@
 
   <header>
     <h1>Kacper Duży</h1>
-    <p class="role">Junior Data Analyst · Analityk BI</p>
+    <p class="role">Junior Data Analyst</p>
     <p class="bio">
-      Kończę studia inżynierskie na kierunku informatyka. Szukam pierwszej pracy jako analityk danych
-      lub BI – najchętniej w logistyce albo e-commerce. Lubię zaczynać od konkretnego pytania
-      biznesowego i kończyć na rekomendacji, a nie na samym wykresie.
+      Kończę studia inżynierskie z informatyki. Szukam pracy jako analityk danych lub BI.
     </p>
     <ul class="links">
       <li><a class="primary" href="mailto:kacperduzy2003@gmail.com">E-mail</a></li>
@@ -96,11 +84,10 @@
   <section aria-labelledby="umiejetnosci">
     <h2 id="umiejetnosci">Narzędzia</h2>
     <ul class="skills">
-      <li>Python (pandas, matplotlib)</li>
-      <li>SQL (JOIN, CTE, funkcje okna)</li>
-      <li>Power BI (DAX, model gwiazdy)</li>
-      <li>SQLite</li>
-      <li>Git / GitHub</li>
+      <li>Python (pandas)</li>
+      <li>SQL</li>
+      <li>Power BI</li>
+      <li>Git</li>
     </ul>
   </section>
 
@@ -109,54 +96,41 @@
 
     <article class="card">
       <h3>Czy spóźniona dostawa psuje ocenę sklepu?</h3>
-      <p class="tags">E-commerce i logistyka · Python · SQL · Power BI · 100 tys. zamówień, 8 tabel</p>
+      <p class="tags">Python, SQL, Power BI</p>
 
       <p>
-        Analiza prawdziwych, zanonimizowanych zamówień brazylijskiej platformy Olist
-        (2016–2018). Sprawdziłem, jak terminowość dostaw wpływa na oceny klientów
-        i których regionów oraz sprzedawców problem dotyczy najbardziej.
+        Analiza ok. 100 tys. zamówień z brazylijskiego sklepu internetowego Olist
+        (publiczne dane z Kaggle, lata 2016-2018). Sprawdziłem, jak spóźnione dostawy
+        wpływają na oceny klientów i w których regionach spóźnień jest najwięcej.
       </p>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="value">6,8%</div>
-          <div class="label">zamówień dociera po terminie</div>
-        </div>
-        <div class="stat">
-          <div class="value">4,29 → <span class="late">2,27</span></div>
-          <div class="label">średnia ocena: na czas → po terminie</div>
-        </div>
-        <div class="stat">
-          <div class="value">32,5%</div>
-          <div class="label">złych opinii pochodzi ze spóźnień</div>
-        </div>
-      </div>
+      <p><strong>Wyniki</strong></p>
+      <ul>
+        <li>6,8% zamówień dotarło po terminie.</li>
+        <li>Średnia ocena przy dostawie na czas: 4,29, przy spóźnieniu: 2,27.</li>
+        <li>Spóźnione zamówienia dały 32,5% wszystkich ocen 1 i 2 gwiazdki.</li>
+      </ul>
 
       <figure>
         <img src="olist_ocena.png" width="1922" height="997"
-             alt="Wykres kolumnowy: średnia ocena wynosi 4,2–4,3 przy dostawie przed terminem i spada do 3,3 przy 1–3 dniach spóźnienia oraz do ok. 1,7 przy spóźnieniu ponad tydzień.">
-        <figcaption>Źródło: dane Olist (Kaggle), obliczenia własne w SQL.</figcaption>
+             alt="Wykres kolumnowy: średnia ocena wynosi 4,2-4,3 przy dostawie przed terminem, 3,3 przy spóźnieniu 1-3 dni i ok. 1,7 przy spóźnieniu ponad tydzień.">
       </figure>
 
       <p><strong>Co zrobiłem</strong></p>
       <ul>
-        <li>Python: czyszczenie 9 plików CSV (duplikaty, błędne daty, kody pocztowe) i załadowanie do bazy SQLite z kluczami.</li>
-        <li>SQL: 8 zapytań biznesowych – od odsetka spóźnień po ranking sprzedawców i kategorii.</li>
-        <li>Power BI: dashboard na 3 strony – sprzedaż, terminowość dostaw, oceny klientów.</li>
+        <li>Wyczyściłem dane w Pythonie i załadowałem je do bazy SQLite.</li>
+        <li>Napisałem 8 zapytań SQL.</li>
+        <li>Przygotowałem dane do dashboardu w Power BI (dashboard w trakcie).</li>
       </ul>
 
-      <p><strong>Rekomendacja:</strong> obiecywać termin osobno dla każdego regionu, pilnować
-        terminu nadania u sprzedawców i uprzedzać klienta o spóźnieniu, zanim sam się
-        zorientuje – 70% ocen spóźnionych zamówień powstaje, zanim paczka dotrze.</p>
-
       <ul class="links">
-        <li><a class="primary" href="https://github.com/SANIKOSEK/Czy-spozniona-dostawa-psuje-ocene-sklepu">Kod i opis na GitHubie</a></li>
+        <li><a class="primary" href="https://github.com/SANIKOSEK/Czy-spozniona-dostawa-psuje-ocene-sklepu">Zobacz na GitHubie</a></li>
       </ul>
     </article>
   </section>
 
   <footer>
-    Kontakt: <a href="mailto:kacperduzy2003@gmail.com">kacperduzy2003@gmail.com</a> · Tychy, Katowice i okolice
+    <a href="mailto:kacperduzy2003@gmail.com">kacperduzy2003@gmail.com</a> · Tychy, Katowice
   </footer>
 
 </main>
