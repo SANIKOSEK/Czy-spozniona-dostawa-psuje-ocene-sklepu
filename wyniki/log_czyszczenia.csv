@@ -1,0 +1,19 @@
+tabela,problem,liczba_wierszy,decyzja
+orders,data nadania wcześniejsza niż data zakupu,166,data nadania zamieniona na brak (NULL)
+orders,data doręczenia wcześniejsza niż data nadania,23,data nadania zamieniona na brak (NULL)
+orders,status 'delivered' bez daty doręczenia,8,pozostawione; widok v_zamowienia nie liczy ich jako dostarczonych
+orders,status 'canceled' z datą doręczenia,6,"pozostawione; status ma pierwszeństwo, nie liczymy ich jako dostarczonych"
+customers,kod pocztowy bez zera wiodącego,23995,uzupełnione do 5 cyfr
+sellers,kod pocztowy bez zera wiodącego,1027,uzupełnione do 5 cyfr
+products,literówka w nazwach kolumn (lenght),2,zmienione na 'length'
+products,brak kategorii produktu,610,przypisana kategoria 'sem_categoria' (Brak kategorii)
+products,waga produktu = 0 g,4,zamienione na brak (nierealna wartość)
+categories,"kategorie bez tłumaczenia w pliku Olist (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos)",2,tłumaczenie dodane z pliku kategorie_pl.csv
+categories,literówki w angielskich nazwach kategorii,4,poprawione
+order_reviews,review_id wspólny dla kilku zamówień,814,"pozostawione; kluczem tabeli jest order_id, nie review_id"
+order_reviews,kilka opinii do jednego zamówienia,551,"zostawiona najnowsza opinia, starsze usunięte"
+order_payments,liczba rat = 0,2,ustawione na 1 (płatność ma co najmniej 1 ratę)
+order_payments,typ płatności 'not_defined',3,pozostawione; nie wpływa na analizę dostaw
+geolocation,identyczne zduplikowane wiersze,261831,usunięte
+geolocation,współrzędne poza Brazylią,33,usunięte
+geolocation,wiele punktów dla jednego kodu pocztowego,719289,zagregowane do 1 wiersza na kod (mediana współrzędnych)

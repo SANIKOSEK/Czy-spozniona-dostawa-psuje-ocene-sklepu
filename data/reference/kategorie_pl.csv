@@ -1,0 +1,75 @@
+product_category_name,product_category_name_english,kategoria_pl
+agro_industria_e_comercio,agro_industry_and_commerce,"Rolnictwo, przemysł i handel"
+alimentos,food,Żywność
+alimentos_bebidas,food_drink,Żywność i napoje
+artes,art,Sztuka
+artes_e_artesanato,arts_and_craftmanship,Sztuka i rękodzieło
+artigos_de_festas,party_supplies,Artykuły imprezowe
+artigos_de_natal,christmas_supplies,Artykuły świąteczne
+audio,audio,Audio
+automotivo,auto,Motoryzacja
+bebes,baby,Artykuły dziecięce
+bebidas,drinks,Napoje
+beleza_saude,health_beauty,Zdrowie i uroda
+brinquedos,toys,Zabawki
+cama_mesa_banho,bed_bath_table,"Pościel, stół i łazienka"
+casa_conforto,home_confort,Komfort domowy
+casa_conforto_2,home_comfort_2,Komfort domowy 2
+casa_construcao,home_construction,Dom i budowa
+cds_dvds_musicais,cds_dvds_musicals,Płyty CD i DVD z muzyką
+cine_foto,cine_photo,Kino i fotografia
+climatizacao,air_conditioning,Klimatyzacja
+consoles_games,consoles_games,Konsole i gry
+construcao_ferramentas_construcao,construction_tools_construction,Budowa: narzędzia budowlane
+construcao_ferramentas_ferramentas,costruction_tools_tools,Budowa: narzędzia
+construcao_ferramentas_iluminacao,construction_tools_lights,Budowa: oświetlenie
+construcao_ferramentas_jardim,costruction_tools_garden,Budowa: narzędzia ogrodowe
+construcao_ferramentas_seguranca,construction_tools_safety,Budowa: bezpieczeństwo
+cool_stuff,cool_stuff,Gadżety
+dvds_blu_ray,dvds_blu_ray,DVD i Blu-ray
+eletrodomesticos,home_appliances,AGD
+eletrodomesticos_2,home_appliances_2,AGD 2
+eletronicos,electronics,Elektronika
+eletroportateis,small_appliances,Małe AGD
+esporte_lazer,sports_leisure,Sport i rekreacja
+fashion_bolsas_e_acessorios,fashion_bags_accessories,Moda: torebki i akcesoria
+fashion_calcados,fashion_shoes,Moda: obuwie
+fashion_esporte,fashion_sport,Moda: odzież sportowa
+fashion_roupa_feminina,fashio_female_clothing,Moda: odzież damska
+fashion_roupa_infanto_juvenil,fashion_childrens_clothes,Moda: odzież dziecięca
+fashion_roupa_masculina,fashion_male_clothing,Moda: odzież męska
+fashion_underwear_e_moda_praia,fashion_underwear_beach,Moda: bielizna i stroje kąpielowe
+ferramentas_jardim,garden_tools,Narzędzia ogrodowe
+flores,flowers,Kwiaty
+fraldas_higiene,diapers_and_hygiene,Pieluchy i higiena
+industria_comercio_e_negocios,industry_commerce_and_business,"Przemysł, handel i biznes"
+informatica_acessorios,computers_accessories,Komputery i akcesoria
+instrumentos_musicais,musical_instruments,Instrumenty muzyczne
+la_cuisine,la_cuisine,Akcesoria kuchenne premium
+livros_importados,books_imported,Książki importowane
+livros_interesse_geral,books_general_interest,Książki ogólne
+livros_tecnicos,books_technical,Książki techniczne
+malas_acessorios,luggage_accessories,Walizki i akcesoria
+market_place,market_place,Marketplace (różne)
+moveis_colchao_e_estofado,furniture_mattress_and_upholstery,Materace i meble tapicerowane
+moveis_cozinha_area_de_servico_jantar_e_jardim,kitchen_dining_laundry_garden_furniture,"Meble kuchenne, jadalniane i ogrodowe"
+moveis_decoracao,furniture_decor,Meble i dekoracje
+moveis_escritorio,office_furniture,Meble biurowe
+moveis_quarto,furniture_bedroom,Meble do sypialni
+moveis_sala,furniture_living_room,Meble do salonu
+musica,music,Muzyka
+papelaria,stationery,Artykuły papiernicze
+pc_gamer,pc_gamer,Komputery dla graczy
+pcs,computers,Komputery stacjonarne
+perfumaria,perfumery,Perfumy
+pet_shop,pet_shop,Artykuły zoologiczne
+portateis_casa_forno_e_cafe,small_appliances_home_oven_and_coffee,Małe AGD: piekarniki i ekspresy
+portateis_cozinha_e_preparadores_de_alimentos,portable_kitchen_food_processors,Małe AGD: roboty kuchenne
+relogios_presentes,watches_gifts,Zegarki i prezenty
+seguros_e_servicos,security_and_services,Ubezpieczenia i usługi
+sem_categoria,no_category,Brak kategorii
+sinalizacao_e_seguranca,signaling_and_security,Oznakowanie i bezpieczeństwo
+tablets_impressao_imagem,tablets_printing_image,"Tablety, druk i obraz"
+telefonia,telephony,Telefony komórkowe
+telefonia_fixa,fixed_telephony,Telefonia stacjonarna
+utilidades_domesticas,housewares,Artykuły gospodarstwa domowego

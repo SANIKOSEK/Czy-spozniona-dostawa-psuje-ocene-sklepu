@@ -1,0 +1,28 @@
+state_code,state_name,region,region_pl
+AC,Acre,Norte,Północ
+AL,Alagoas,Nordeste,Północny Wschód
+AM,Amazonas,Norte,Północ
+AP,Amapá,Norte,Północ
+BA,Bahia,Nordeste,Północny Wschód
+CE,Ceará,Nordeste,Północny Wschód
+DF,Distrito Federal,Centro-Oeste,Środkowy Zachód
+ES,Espírito Santo,Sudeste,Południowy Wschód
+GO,Goiás,Centro-Oeste,Środkowy Zachód
+MA,Maranhão,Nordeste,Północny Wschód
+MG,Minas Gerais,Sudeste,Południowy Wschód
+MS,Mato Grosso do Sul,Centro-Oeste,Środkowy Zachód
+MT,Mato Grosso,Centro-Oeste,Środkowy Zachód
+PA,Pará,Norte,Północ
+PB,Paraíba,Nordeste,Północny Wschód
+PE,Pernambuco,Nordeste,Północny Wschód
+PI,Piauí,Nordeste,Północny Wschód
+PR,Paraná,Sul,Południe
+RJ,Rio de Janeiro,Sudeste,Południowy Wschód
+RN,Rio Grande do Norte,Nordeste,Północny Wschód
+RO,Rondônia,Norte,Północ
+RR,Roraima,Norte,Północ
+RS,Rio Grande do Sul,Sul,Południe
+SC,Santa Catarina,Sul,Południe
+SE,Sergipe,Nordeste,Północny Wschód
+SP,São Paulo,Sudeste,Południowy Wschód
+TO,Tocantins,Norte,Północ

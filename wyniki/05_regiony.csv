@@ -1,0 +1,28 @@
+stan,nazwa_stanu,region,zamowienia_dostarczone,zamowienia_spoznione,proc_spoznionych,udzial_we_wszystkich_spoznieniach_proc,sredni_czas_dostawy_dni,sredni_obiecany_czas_dni,srednia_ocena
+AL,Alagoas,Północny Wschód,397,85,21.4,1.3,24.5,33.2,3.85
+MA,Maranhão,Północny Wschód,717,125,17.4,1.9,21.6,31.1,3.83
+SE,Sergipe,Północny Wschód,335,51,15.2,0.8,21.5,31.5,3.91
+PI,Piauí,Północny Wschód,476,66,13.9,1.0,19.5,30.7,3.99
+CE,Ceará,Północny Wschód,1279,176,13.8,2.7,21.3,32.0,3.94
+BA,Bahia,Północny Wschód,3256,396,12.2,6.1,19.3,30.1,3.93
+RR,Roraima,Północ,41,5,12.2,0.1,29.4,46.6,3.9
+RJ,Rio de Janeiro,Południowy Wschód,12350,1495,12.1,22.9,15.3,27.0,3.97
+PA,Pará,Północ,946,106,11.2,1.6,23.8,37.8,3.91
+ES,Espírito Santo,Południowy Wschód,1995,214,10.7,3.3,15.8,26.2,4.08
+PB,Paraíba,Północny Wschód,517,54,10.4,0.8,20.4,33.6,4.08
+TO,Tocantins,Północ,274,27,9.9,0.4,17.7,29.7,4.15
+MS,Mato Grosso do Sul,Środkowy Zachód,701,68,9.7,1.0,15.6,26.6,4.16
+PE,Pernambuco,Północny Wschód,1593,153,9.6,2.3,18.4,31.7,4.08
+RN,Rio Grande do Norte,Północny Wschód,474,44,9.3,0.7,19.3,32.9,4.15
+SC,Santa Catarina,Południe,3546,291,8.2,4.5,15.0,26.4,4.13
+GO,Goiás,Środkowy Zachód,1957,128,6.5,2.0,15.6,27.7,4.11
+RS,Rio Grande do Sul,Południe,5344,325,6.1,5.0,15.3,29.2,4.18
+MT,Mato Grosso,Środkowy Zachód,886,53,6.0,0.8,18.1,32.4,4.15
+DF,Distrito Federal,Środkowy Zachód,2080,118,5.7,1.8,13.0,24.9,4.13
+MG,Minas Gerais,Południowy Wschód,11354,519,4.6,7.9,12.0,25.2,4.19
+SP,São Paulo,Południowy Wschód,40494,1820,4.5,27.9,8.8,19.8,4.25
+PR,Paraná,Południe,4923,199,4.0,3.0,12.0,25.3,4.24
+AC,Acre,Północ,80,3,3.8,0.0,21.0,41.7,4.09
+AP,Amapá,Północ,67,2,3.0,0.0,27.2,46.9,4.24
+RO,Rondônia,Północ,243,7,2.9,0.1,19.4,39.4,4.17
+AM,Amazonas,Północ,145,4,2.8,0.1,26.4,45.9,4.24

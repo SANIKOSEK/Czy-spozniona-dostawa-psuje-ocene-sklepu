@@ -1,0 +1,15 @@
+# Surowe dane z Kaggle (ok. 120 MB) – pobierasz je sam, instrukcja w README
+data/raw/*.csv
+# Pliki generowane przez skrypty
+data/olist.db
+data/powerbi/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Power BI: plik zapasowy
+*.pbix.bak
+# System
+.DS_Store
+Thumbs.db

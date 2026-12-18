@@ -1,0 +1,27 @@
+{
+  "name": "Olist - terminowosc dostaw",
+  "dataColors": [
+    "#257de0",
+    "#ec4647",
+    "#c2c2c2",
+    "#84b9f3",
+    "#1b64be",
+    "#f47230",
+    "#00b894",
+    "#6a4ce2"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#dc3c3d",
+  "maximum": "#ec4647",
+  "center": "#efefef",
+  "minimum": "#257de0",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#666666" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#191919" }
+  }
+}

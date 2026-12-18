@@ -1,0 +1,153 @@
+// =====================================================================
+// Miary DAX do dashboardu "Czy spóźniona dostawa psuje ocenę sklepu?"
+//
+// Jak dodać: Modelowanie -> Nowa miara (Modeling -> New measure),
+// wklej JEDNĄ miarę (nazwa = formuła), Enter. Powtórz dla każdej.
+// Wskazówka: najpierw utwórz pustą tabelę "_Miary"
+// (Narzędzia główne -> Wprowadź dane -> nazwa "_Miary" -> Załaduj)
+// i dodawaj miary do niej – wszystkie będą w jednym miejscu.
+//
+// Formaty: miary z "%" ustaw jako Procent (1 miejsce po przecinku),
+// oceny i dni – liczba dziesiętna (2 i 1 miejsce), BRL – waluta/liczba całkowita.
+// =====================================================================
+
+
+// ---------- SPRZEDAŻ (strona 1) ----------------------------------------
+
+Sprzedaż (BRL) =
+CALCULATE ( SUM ( zamowienia[wartosc_zamowienia] ), zamowienia[czy_sprzedaz] = 1 )
+
+Liczba zamówień =
+CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_sprzedaz] = 1 )
+
+Średnia wartość zamówienia (BRL) =
+DIVIDE ( [Sprzedaż (BRL)], [Liczba zamówień] )
+
+Liczba klientów =
+CALCULATE ( DISTINCTCOUNT ( zamowienia[klient_id] ), zamowienia[czy_sprzedaz] = 1 )
+
+// Sprzedaż produktów bez kosztu dostawy – do wykresu kategorii (tabela pozycje)
+Sprzedaż produktów (BRL) =
+CALCULATE ( SUM ( pozycje[cena] ), pozycje[czy_sprzedaz] = 1 )
+
+
+// ---------- TERMINOWOŚĆ (strona 2) -------------------------------------
+
+Zamówienia dostarczone =
+CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_dostarczone] = 1 )
+
+Zamówienia spóźnione =
+CALCULATE ( COUNTROWS ( zamowienia ), zamowienia[czy_spoznione] = 1 )
+
+% spóźnionych =
+DIVIDE ( [Zamówienia spóźnione], [Zamówienia dostarczone] )
+
+// AVERAGE pomija puste wartości, a dni_dostawy są puste dla niedostarczonych
+Średni czas dostawy (dni) =
+AVERAGE ( zamowienia[dni_dostawy] )
+
+Średni obiecany czas (dni) =
+AVERAGE ( zamowienia[dni_obiecane] )
+
+Średnie spóźnienie (dni) =
+CALCULATE ( AVERAGE ( zamowienia[dni_po_terminie] ), zamowienia[czy_spoznione] = 1 )
+
+// Jaka część spóźnień zaczęła się od tego, że sprzedawca nadał paczkę po terminie
+Udział spóźnień z nadaniem po terminie =
+DIVIDE (
+    CALCULATE ( [Zamówienia spóźnione], zamowienia[czy_nadanie_po_terminie] = 1 ),
+    [Zamówienia spóźnione]
+)
+
+
+// ---------- OCENY (strona 3) -------------------------------------------
+
+Średnia ocena =
+CALCULATE ( AVERAGE ( zamowienia[ocena] ), zamowienia[czy_dostarczone] = 1 )
+
+Średnia ocena – na czas =
+CALCULATE ( [Średnia ocena], zamowienia[czy_spoznione] = 0 )
+
+Średnia ocena – po terminie =
+CALCULATE ( [Średnia ocena], zamowienia[czy_spoznione] = 1 )
+
+Różnica ocen (na czas – po terminie) =
+[Średnia ocena – na czas] - [Średnia ocena – po terminie]
+
+Oceny (liczba) =
+CALCULATE ( COUNT ( zamowienia[ocena] ), zamowienia[czy_dostarczone] = 1 )
+
+Złe opinie (1–2) =
+CALCULATE (
+    COUNTROWS ( zamowienia ),
+    zamowienia[czy_zla_opinia] = 1,
+    zamowienia[czy_dostarczone] = 1
+)
+
+% złych opinii =
+DIVIDE ( [Złe opinie (1–2)], [Oceny (liczba)] )
+
+Udział spóźnień w złych opiniach =
+DIVIDE (
+    CALCULATE ( [Złe opinie (1–2)], zamowienia[czy_spoznione] = 1 ),
+    [Złe opinie (1–2)]
+)
+
+% ocen przed doręczeniem (spóźnione) =
+CALCULATE (
+    AVERAGE ( zamowienia[czy_ocena_przed_doreczeniem] ),
+    zamowienia[czy_spoznione] = 1
+)
+
+
+// ---------- SPRZEDAWCY I KATEGORIE (tabela pozycje) --------------------
+// Zamówienie może mieć kilka pozycji, dlatego liczymy DISTINCTCOUNT(order_id),
+// a nie liczbę wierszy.
+
+Zamówienia dostarczone (pozycje) =
+CALCULATE ( DISTINCTCOUNT ( pozycje[order_id] ), pozycje[czy_dostarczone] = 1 )
+
+% spóźnionych (pozycje) =
+DIVIDE (
+    CALCULATE ( DISTINCTCOUNT ( pozycje[order_id] ), pozycje[czy_spoznione] = 1 ),
+    [Zamówienia dostarczone (pozycje)]
+)
+
+% nadań po terminie (pozycje) =
+DIVIDE (
+    CALCULATE (
+        DISTINCTCOUNT ( pozycje[order_id] ),
+        pozycje[czy_nadanie_po_terminie] = 1,
+        pozycje[czy_dostarczone] = 1
+    ),
+    [Zamówienia dostarczone (pozycje)]
+)
+
+Ocenione zamówienia (pozycje) =
+CALCULATE (
+    DISTINCTCOUNT ( pozycje[order_id] ),
+    pozycje[czy_dostarczone] = 1,
+    NOT ISBLANK ( pozycje[ocena] )
+)
+
+% złych opinii (pozycje) =
+DIVIDE (
+    CALCULATE (
+        DISTINCTCOUNT ( pozycje[order_id] ),
+        pozycje[czy_zla_opinia] = 1,
+        pozycje[czy_dostarczone] = 1
+    ),
+    [Ocenione zamówienia (pozycje)]
+)
+
+// Ten sam wskaźnik, ale tylko dla zamówień doręczonych na czas:
+// pokazuje, ile złych opinii wynika z samego produktu/sprzedawcy
+% złych opinii – tylko na czas (pozycje) =
+CALCULATE ( [% złych opinii (pozycje)], pozycje[czy_spoznione] = 0 )
+
+// Średnia ocena liczona po zamówieniach (każde zamówienie raz), nie po pozycjach
+Średnia ocena (pozycje) =
+AVERAGEX (
+    CALCULATETABLE ( VALUES ( pozycje[order_id] ), pozycje[czy_dostarczone] = 1 ),
+    CALCULATE ( MAX ( pozycje[ocena] ) )
+)

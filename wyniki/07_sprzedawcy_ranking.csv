@@ -1,0 +1,16 @@
+miejsce,sprzedawca,miasto,stan,zamowienia_dostarczone,zamowienia_spoznione,proc_spoznionych,proc_nadan_po_terminie,srednia_ocena
+1,54965bbe,foz do iguacu,PR,73,22,30.1,53.4,3.14
+2,beadbee3,guarulhos,SP,64,15,23.4,28.1,3.91
+3,a49928bc,sao paulo,SP,96,21,21.9,55.2,3.03
+4,712e6ed8,videira,SC,77,16,20.8,19.5,3.39
+5,06a2c3af,sao luis,MA,389,74,19.0,31.4,4.01
+6,002100f7,franca,SP,50,9,18.0,8.0,3.96
+6,ea566164,sao paulo,SP,50,9,18.0,8.0,3.78
+8,cac4c8e7,indaiatuba,SP,74,13,17.6,29.7,3.56
+9,6039e272,osasco,SP,63,11,17.5,34.9,3.73
+10,88460e8e,maringa,PR,246,42,17.1,48.0,3.43
+11,1ca7077d,santana de parnaiba,SP,108,18,16.7,50.9,2.39
+12,d20b021d,ibitinga,SP,86,14,16.3,18.6,3.75
+13,bbad7e51,sao paulo,SP,68,11,16.2,36.8,3.18
+14,0b35c634,teixeira soares,PR,50,8,16.0,8.0,3.41
+14,b17b679f,ribeirao preto,SP,50,8,16.0,18.0,3.98
