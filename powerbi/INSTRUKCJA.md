@@ -83,7 +83,9 @@ Dodatkowo: `zamowienia[przedzial_terminowosci]` → *Sortuj według kolumny* →
 2. Dodaj miary. **Najszybciej wszystkie naraz:** kliknij po lewej ikonę widoku zapytań DAX
    (*DAX query view*), wklej cały plik [`miary_naraz.dax`](miary_naraz.dax) i kliknij **Run**.
    Na dole pojawi się wiersz z wartościami kontrolnymi (porównaj z krokiem 6). Potem kliknij
-   **Update model with changes**: wszystkie 28 miar trafią do tabeli `_Miary`.
+   szary napis **Update model: Add new measure** nad każdą z 28 miar – każde kliknięcie dodaje
+   jedną miarę do tabeli `_Miary`. (Przycisk *Update model with changes* obok *Run* liczy tylko
+   zmiany w miarach, które już są w modelu, więc przy nowych miarach pokazuje 0.)
    Wolniejsza droga: *Nowa miara* i wklejanie miar z [`miary.dax`](miary.dax) po jednej.
 3. Ustaw formaty (zaznacz miarę → *Measure tools*):
    - **Procent, 1 miejsce po przecinku:** wszystkie miary zaczynające się od `%` oraz

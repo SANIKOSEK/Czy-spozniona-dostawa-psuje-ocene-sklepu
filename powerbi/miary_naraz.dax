@@ -2,7 +2,7 @@
 // 1. Najpierw utwórz pustą tabelę _Miary: Home -> Enter data -> nazwa _Miary -> Load.
 // 2. Po lewej kliknij ikonę widoku zapytań DAX (DAX query view), wklej cały ten plik.
 // 3. Run: na dole pojawi się wiersz z wartościami kontrolnymi (porównaj z INSTRUKCJA.md, krok 6).
-// 4. Kliknij 'Update model with changes' (albo 'Update model: Add new measure' nad każdą miarą).
+// 4. Kliknij szary napis 'Update model: Add new measure' nad każdą miarą (28 razy).
 // Plik jest generowany z miary.dax – zawiera dokładnie te same formuły.
 
 DEFINE
