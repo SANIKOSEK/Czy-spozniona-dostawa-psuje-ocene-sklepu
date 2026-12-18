@@ -2,17 +2,16 @@
 
 Prosta strona w jednym pliku (`index.html` + obrazek). Nie wymaga żadnych narzędzi.
 
-## Co uzupełnić
+## CV
 
-W `index.html` wyszukaj komentarze `ZMIEŃ` i nawiasy kwadratowe `[ ]`: kierunek studiów,
-miasto i od kiedy możesz zacząć pracę. Imię i nazwisko, e-mail, LinkedIn, GitHub i link
-do projektu są już wpisane. Jeśli chcesz podpiąć CV, wrzuć plik `cv.pdf` obok `index.html`.
+Strona nie ma jeszcze przycisku z CV. Gdy CV będzie gotowe, wrzuć plik `cv.pdf` obok
+`index.html` i dodaj w sekcji z linkami: `<li><a href="cv.pdf">CV (PDF)</a></li>`.
 
 ## Jak opublikować za darmo (GitHub Pages)
 
 1. Na GitHubie utwórz nowe, **publiczne** repozytorium o nazwie `SANIKOSEK.github.io`
    (dokładnie Twój login + `.github.io`).
-2. Wgraj do niego `index.html`, `olist_ocena.png` (i ewentualnie `cv.pdf`)
+2. Wgraj do niego `index.html` i `olist_ocena.png`
    – przycisk *Add file → Upload files*.
 3. *Settings → Pages* → *Source: Deploy from a branch* → gałąź `main`, folder `/ (root)` → *Save*.
 4. Po 1–2 minutach strona będzie pod adresem `https://sanikosek.github.io`.
