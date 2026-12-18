@@ -253,4 +253,4 @@ CC BY-NC-SA 4.0). Dane są zanonimizowane. Projekt ma charakter edukacyjny (port
 ## Autor
 
 **Kacper Duży** · [LinkedIn](https://www.linkedin.com/in/kacper-du%C5%BCy-2414572a3/) · [kacperduzy2003@gmail.com](mailto:kacperduzy2003@gmail.com) ·
-[GitHub](https://github.com/SANIKOSEK)
+[GitHub](https://github.com/SANIKOSEK) · [portfolio](https://sanikosek.github.io)
